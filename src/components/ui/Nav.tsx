@@ -9,6 +9,7 @@ const navItems = [
   { label: 'About', href: '#about' },
   { label: 'Experience', href: '#experience' },
   { label: 'Projects', href: '/projects' },
+  { label: 'Research', href: '#research' },
   { label: 'Blog', href: '/blog' },
   { label: 'Contact', href: '#contact' },
 ];
@@ -79,15 +80,15 @@ export function Nav() {
   };
 
   return (
-    <nav className="fixed top-0 z-40 w-full border-b border-white/5 bg-black/60 backdrop-blur-md">
+    <nav className="fixed top-0 z-40 w-full border-b border-border bg-background/85 backdrop-blur-md">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="flex h-16 items-center justify-between">
           {/* Logo */}
           <Link
             href="#home"
-            className="font-mono text-sm font-medium text-accent-blue transition-colors hover:text-accent-blue/80"
+            className="font-display text-xl text-text-primary transition-colors hover:text-accent-blue"
           >
-            yuval.mehta
+            Yuval Mehta
           </Link>
 
           {/* Desktop Nav */}

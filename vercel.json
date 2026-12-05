@@ -2,5 +2,8 @@
   "buildCommand": "npm run build",
   "devCommand": "next dev",
   "installCommand": "npm install",
-  "framework": "nextjs"
+  "framework": "nextjs",
+  "redirects": [
+    { "source": "/:path*", "has": [{ "type": "host", "value": "yuval-mehta.vercel.app" }], "destination": "https://yuvalmehta.vercel.app/:path*", "permanent": true }
+  ]
 }

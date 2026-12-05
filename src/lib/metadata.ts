@@ -3,8 +3,8 @@ import { CONFIG } from '@/data/config';
 export const siteMetadata = {
   title: `${CONFIG.name} | ${CONFIG.title}`,
   description:
-    'Senior AI Engineer from Mumbai working on ML and LLM systems: fine-tuning, inference, and production agents. Top 1% Amazon ML Challenge 2024. Two IEEE publications.',
-  url: 'https://yuvalmehta.vercel.app',
+    'Senior AI Engineer from Mumbai working on ML and LLM systems: fine-tuning, inference, and production agents. Cut cloud cost 5x as sole architect. Top 0.4% in Amazon ML Challenge 2024. Two first-author IEEE papers.',
+  url: CONFIG.siteUrl,
   twitterHandle: '@Yuval728',
   keywords: [
     'Senior AI Engineer',
@@ -14,6 +14,8 @@ export const siteMetadata = {
     'AI Agents',
     'LangGraph',
     'PyTorch',
+    'RAG',
+    'GxP',
     'MLOps',
     'Mumbai',
     'Yuval Mehta',
@@ -38,5 +40,7 @@ export const jsonLd = {
     `https://linkedin.com/in/${CONFIG.linkedin}`,
     `https://medium.com/@${CONFIG.medium}`,
     `https://x.com/${CONFIG.x}`,
+    `https://${CONFIG.substack}.substack.com`,
+    `https://kaggle.com/${CONFIG.kaggle}`,
   ],
 };

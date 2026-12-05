@@ -2,57 +2,25 @@ import { CONFIG } from '@/data/config';
 
 export function Research() {
   return (
-    <section id="research" className="relative py-20">
+    <section id="research" className="py-20">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <p className="section-label mb-12">// research</p>
-
-        <div className="flex flex-col gap-8">
-          {CONFIG.research.map((item, index) => (
-            <div key={index} className="rounded-xl border border-border/30 bg-surface/30 p-8">
-              {/* Badge */}
-              <div className="mb-4">
-                <span className="inline-block rounded-full border border-accent-amber/50 bg-accent-amber/10 px-3 py-1 font-mono text-xs font-medium text-accent-amber">
-                  {item.conference}
-                </span>
-              </div>
-
-              {/* Title */}
-              <h3 className="font-display text-2xl font-normal text-text-primary">
-                {item.title}
-              </h3>
-
-              {/* Authors */}
-              <p className="mt-3 font-sans text-sm text-text-muted">
-                {item.authors}
+        <p className="section-label mb-3">03 Research</p>
+        <h2 className="mb-10 max-w-2xl font-display text-4xl leading-tight sm:text-5xl">Two first-author IEEE papers.</h2>
+        {CONFIG.research.map((r) => (
+          <article key={r.doi} className="rule grid gap-3 py-7 md:grid-cols-12 md:gap-8">
+            <p className="font-mono text-xs text-text-muted md:col-span-3">{r.conference}<br />{r.role}</p>
+            <div className="md:col-span-9">
+              <h3 className="font-display text-2xl leading-tight">{r.title}</h3>
+              <p className="mt-3 font-sans text-sm leading-relaxed text-text-muted">{r.abstract}</p>
+              <p className="mt-3 font-mono text-[11px] text-text-muted">
+                DOI {r.doi} <a href={r.link} target="_blank" rel="noopener noreferrer" className="ml-3 text-accent-blue hover:underline">IEEE Xplore ↗</a>
               </p>
-
-              {/* Abstract */}
-              <p className="mt-6 font-sans text-sm leading-relaxed text-text-muted">
-                {item.abstract}
-              </p>
-
-              {/* Links */}
-              <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
-                <a
-                  href={item.link}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 font-mono text-sm text-accent-blue hover:underline"
-                >
-                  DOI: {item.doi} ↗
-                </a>
-                <a
-                  href={item.link}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="button-ghost inline-flex items-center gap-2"
-                >
-                  View Publication →
-                </a>
-              </div>
             </div>
-          ))}
-        </div>
+          </article>
+        ))}
+        <p className="rule pt-5 font-mono text-xs text-text-muted">
+          Also under Projects: Qwen3.5 from Scratch and Regulon. Writing on DPO, RLHF, quantization and agents is on Medium.
+        </p>
       </div>
     </section>
   );

@@ -1,18 +1,10 @@
-import { fetchMediumPosts } from '@/lib/medium';
 import { Nav } from '@/components/ui/Nav';
 import { Footer } from '@/components/ui/Footer';
-import { BlogPageClient } from '@/app/blog/BlogPageClient';
+import { Blog } from '@/components/sections/Blog';
 
-export default async function BlogPage() {
-  const posts = await fetchMediumPosts();
+export const metadata = { title: 'Writing' };
+export const revalidate = 3600;
 
-  return (
-    <>
-      <Nav />
-      <main className="min-h-screen bg-background pt-32">
-        <BlogPageClient initialPosts={posts} />
-      </main>
-      <Footer />
-    </>
-  );
+export default function BlogPage() {
+  return (<><Nav /><main className="min-h-screen bg-background pt-24"><Blog all /></main><Footer /></>);
 }

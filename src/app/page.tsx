@@ -1,7 +1,6 @@
 import { Nav } from '@/components/ui/Nav';
 import { Footer } from '@/components/ui/Footer';
 import { Hero } from '@/components/sections/Hero';
-import { Stats } from '@/components/sections/Stats';
 import { About } from '@/components/sections/About';
 import { Skills } from '@/components/sections/Skills';
 import { Experience } from '@/components/sections/Experience';
@@ -16,13 +15,12 @@ export default function Home() {
       <Nav />
       <main className="min-h-screen bg-background">
         <Hero />
-        <Stats />
-        <About />
-        <Skills />
         <Experience />
         <Projects />
-        <Blog />
         <Research />
+        <Blog />
+        <Skills />
+        <About />
         <Contact />
       </main>
       <Footer />

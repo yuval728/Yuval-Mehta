@@ -1,49 +1,35 @@
 import { CONFIG } from '@/data/config';
 
-interface MediumPost {
-  title: string;
-  link: string;
-  pubDate: string;
-  categories: string[];
-}
+export interface Post { title: string; link: string; date: string; ts: number; source: 'Medium' | 'Substack' }
 
-export async function fetchMediumPosts(posts_count?: number): Promise<MediumPost[]> {
+const pick = (b: string, t: string) => {
+  const m = b.match(new RegExp(`<${t}[^>]*>([\\s\\S]*?)</${t}>`));
+  return m ? m[1].replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1').trim() : '';
+};
+const decode = (s: string) => s.replace(/&amp;/g, '&').replace(/&#39;|&apos;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>');
+
+async function feed(url: string, source: Post['source']): Promise<Post[]> {
   try {
-    const response = await fetch(
-      `https://api.rss2json.com/v1/api.json?rss_url=https://medium.com/feed/@${CONFIG.medium}`,
-      {
-        next: { revalidate: 3600 },
-      }
-    );
-
-    if (!response.ok) {
-      throw new Error('Failed to fetch Medium posts');
-    }
-
-    const data = await response.json();
-
-    if (!data.items) {
-      return getFallbackPosts();
-    }
-
-    const items = posts_count ? data.items.slice(0, posts_count) : data.items;
-
-    return items.map((item: any) => ({
-      title: item.title,
-      link: item.link,
-      pubDate: new Date(item.pubDate).toLocaleDateString('en-US', {
-        year: 'numeric',
-        month: 'short',
-      }),
-      categories: item.categories || [],
-    }));
-  } catch (error) {
-    console.error('Error fetching Medium posts:', error);
-    return getFallbackPosts();
+    const res = await fetch(url, { next: { revalidate: 3600 }, headers: { 'User-Agent': 'Mozilla/5.0 (portfolio feed)' } });
+    if (!res.ok) return [];
+    const xml = await res.text();
+    return (xml.match(/<item>[\s\S]*?<\/item>/g) ?? [])
+      .map((it) => {
+        const d = new Date(pick(it, 'pubDate'));
+        const ok = !isNaN(d.getTime());
+        return { title: decode(pick(it, 'title')), link: pick(it, 'link').split('?')[0], ts: ok ? d.getTime() : 0, date: ok ? d.toLocaleDateString('en-US', { year: 'numeric', month: 'short' }) : '', source };
+      })
+      .filter((p) => p.title && p.link);
+  } catch {
+    return [];
   }
 }
 
-// No invented posts: if the feed fails, render an empty list and let the UI link to Medium.
-function getFallbackPosts(): MediumPost[] {
-  return [];
+export async function fetchPosts(): Promise<Post[]> {
+  const [medium, substack] = await Promise.all([
+    feed(`https://medium.com/feed/@${CONFIG.medium}`, 'Medium'),
+    feed(`https://${CONFIG.substack}.substack.com/feed`, 'Substack'),
+  ]);
+  const m = medium.length ? medium : CONFIG.fallbackPosts.map((p) => ({ ...p, date: '', ts: 0, source: 'Medium' as const }));
+  return [...m, ...substack].sort((a, b) => b.ts - a.ts);
 }

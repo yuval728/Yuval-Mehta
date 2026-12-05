@@ -2,66 +2,80 @@
 @tailwind components;
 @tailwind utilities;
 
-@font-face {
-  font-family: 'DM Serif Display';
-  src: url('https://fonts.googleapis.com/css2?family=DM+Serif+Display&display=swap');
-}
-
-@font-face {
-  font-family: 'DM Mono';
-  src: url('https://fonts.googleapis.com/css2?family=DM+Mono&display=swap');
-}
-
-@font-face {
-  font-family: 'Outfit';
-  src: url('https://fonts.googleapis.com/css2?family=Outfit&display=swap');
-}
-
 @layer base {
   :root {
-    --color-background: 10 10 15;
-    --color-surface: 17 17 24;
-    --color-surface-elevated: 26 26 36;
-    --color-border: 255 255 255 / 0.07;
-    --color-text-primary: 240 240 245;
-    --color-text-muted: 240 240 245 / 0.45;
-    --color-accent-blue: 10 132 255;
-    --color-accent-green: 48 209 88;
-    --color-accent-amber: 255 159 10;
-    --color-accent-purple: 191 90 242;
-    --color-accent-red: 255 59 48;
-    --color-accent-cyan: 0 176 255;
-    --color-accent-pink: 255 64 129;
-    --radius: 0.5rem;
+    --color-background: 245 243 238;
+    --color-surface: 250 249 246;
+    --color-surface-elevated: 255 255 255;
+    --color-border: 214 210 200;
+    --color-text-primary: 22 22 20;
+    --color-text-muted: 98 94 86;
+    --color-accent-blue: 200 69 45;
+    --color-accent-green: 74 98 68;
+    --color-accent-amber: 160 112 38;
+    --color-accent-purple: 107 78 108;
+    --color-accent-red: 176 56 40;
+    --color-accent-cyan: 56 101 112;
+    --color-accent-pink: 150 82 84;
+    --radius: 0.25rem;
+    color-scheme: light;
   }
 
-  body {
-    @apply bg-background text-text-primary;
+  :root[data-theme='dark'] {
+    --color-background: 17 17 15;
+    --color-surface: 24 24 21;
+    --color-surface-elevated: 32 32 28;
+    --color-border: 58 57 51;
+    --color-text-primary: 238 235 227;
+    --color-text-muted: 163 159 148;
+    --color-accent-blue: 234 118 90;
+    --color-accent-green: 142 170 130;
+    --color-accent-amber: 214 168 90;
+    --color-accent-purple: 176 146 178;
+    --color-accent-red: 232 112 90;
+    --color-accent-cyan: 120 170 182;
+    --color-accent-pink: 205 140 142;
+    color-scheme: dark;
   }
 
-  html {
-    scroll-behavior: smooth;
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme='light']):not([data-theme='dark']) {
+      --color-background: 17 17 15;
+      --color-surface: 24 24 21;
+      --color-surface-elevated: 32 32 28;
+      --color-border: 58 57 51;
+      --color-text-primary: 238 235 227;
+      --color-text-muted: 163 159 148;
+      --color-accent-blue: 234 118 90;
+      --color-accent-green: 142 170 130;
+      --color-accent-amber: 214 168 90;
+      --color-accent-purple: 176 146 178;
+      --color-accent-red: 232 112 90;
+      --color-accent-cyan: 120 170 182;
+      --color-accent-pink: 205 140 142;
+      color-scheme: dark;
+    }
   }
+
+  body { @apply bg-background text-text-primary antialiased; }
+  html { scroll-behavior: smooth; }
+  ::selection { background: rgb(var(--color-accent-blue) / 0.25); }
 }
 
 @layer components {
-  .gradient-text {
-    @apply bg-gradient-to-r from-accent-blue to-accent-green bg-clip-text text-transparent;
-  }
-
   .button-primary {
-    @apply rounded-lg bg-accent-blue px-6 py-2.5 font-sans font-medium text-background transition-all hover:opacity-90 active:scale-95;
+    @apply rounded-sm bg-accent-blue px-5 py-2.5 font-sans text-sm font-medium text-white transition-opacity hover:opacity-90;
   }
-
   .button-ghost {
-    @apply rounded-lg border border-border px-6 py-2.5 font-sans font-medium text-text-primary transition-all hover:border-accent-blue hover:text-accent-blue active:scale-95;
+    @apply rounded-sm border border-border px-5 py-2.5 font-sans text-sm font-medium text-text-primary transition-colors hover:border-accent-blue hover:text-accent-blue;
   }
-
   .section-label {
-    @apply font-mono text-sm font-medium text-accent-blue;
+    @apply font-mono text-xs font-medium uppercase tracking-widest text-accent-blue;
   }
-
   .stat-card {
-    @apply rounded-xl border border-border bg-surface p-6;
+    @apply border-t border-border py-4;
   }
+  .rule { @apply border-t border-border; }
 }
+
+[data-view='tldr'] .hide-tldr { display: none; }

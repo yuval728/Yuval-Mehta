@@ -1,31 +1,34 @@
 import type { Metadata } from 'next';
-import { DM_Serif_Display, DM_Mono, Outfit } from 'next/font/google';
+import { Instrument_Serif, Instrument_Sans, JetBrains_Mono } from 'next/font/google';
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { Analytics } from "@vercel/analytics/react";
 import { CONFIG } from '@/data/config';
 import { siteMetadata, jsonLd } from '@/lib/metadata';
 import './globals.css';
 
-const dmSerifDisplay = DM_Serif_Display({
+const display = Instrument_Serif({
   weight: '400',
+  style: ['normal', 'italic'],
   subsets: ['latin'],
   variable: '--font-display',
   display: 'swap',
 });
 
-const dmMono = DM_Mono({
+const mono = JetBrains_Mono({
   weight: ['400', '500'],
   subsets: ['latin'],
   variable: '--font-mono',
   display: 'swap',
 });
 
-const outfit = Outfit({
+const sans = Instrument_Sans({
   weight: ['400', '500', '600'],
   subsets: ['latin'],
   variable: '--font-sans',
   display: 'swap',
 });
+
+const themeInit = `try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t);if(localStorage.getItem('view')==='tldr')document.documentElement.setAttribute('data-view','tldr')}catch(e){}`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteMetadata.url),
@@ -64,11 +67,12 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${dmSerifDisplay.variable} ${dmMono.variable} ${outfit.variable}`}
+      className={`${display.variable} ${mono.variable} ${sans.variable}`}
       suppressHydrationWarning
       data-scroll-behavior="smooth"
     >
       <head>
+        <script dangerouslySetInnerHTML={{ __html: themeInit }} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
