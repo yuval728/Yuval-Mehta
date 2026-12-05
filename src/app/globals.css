@@ -17,6 +17,7 @@
     --color-accent-red: 176 56 40;
     --color-accent-cyan: 56 101 112;
     --color-accent-pink: 150 82 84;
+    --color-on-accent: 255 255 255;
     --radius: 0.25rem;
     color-scheme: light;
   }
@@ -35,6 +36,7 @@
     --color-accent-red: 232 112 90;
     --color-accent-cyan: 120 170 182;
     --color-accent-pink: 205 140 142;
+    --color-on-accent: 17 17 15;
     color-scheme: dark;
   }
 
@@ -53,18 +55,19 @@
       --color-accent-red: 232 112 90;
       --color-accent-cyan: 120 170 182;
       --color-accent-pink: 205 140 142;
+      --color-on-accent: 17 17 15;
       color-scheme: dark;
     }
   }
 
-  body { @apply bg-background text-text-primary antialiased; }
+  body { @apply bg-background text-text-primary antialiased; transition: background-color 0.2s ease, color 0.2s ease; }
   html { scroll-behavior: smooth; }
   ::selection { background: rgb(var(--color-accent-blue) / 0.25); }
 }
 
 @layer components {
   .button-primary {
-    @apply rounded-sm bg-accent-blue px-5 py-2.5 font-sans text-sm font-medium text-white transition-opacity hover:opacity-90;
+    @apply rounded-sm bg-accent-blue px-5 py-2.5 font-sans text-sm font-medium text-[rgb(var(--color-on-accent))] transition-opacity hover:opacity-90;
   }
   .button-ghost {
     @apply rounded-sm border border-border px-5 py-2.5 font-sans text-sm font-medium text-text-primary transition-colors hover:border-accent-blue hover:text-accent-blue;
@@ -79,3 +82,7 @@
 }
 
 [data-view='tldr'] .hide-tldr { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}

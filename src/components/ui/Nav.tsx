@@ -6,11 +6,12 @@ import { usePathname, useRouter } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
 
 const navItems = [
-  { label: 'About', href: '#about' },
   { label: 'Experience', href: '#experience' },
-  { label: 'Projects', href: '/projects' },
+  { label: 'Projects', href: '#projects' },
   { label: 'Research', href: '#research' },
-  { label: 'Blog', href: '/blog' },
+  { label: 'Writing', href: '#writing' },
+  { label: 'Skills', href: '#skills' },
+  { label: 'About', href: '#about' },
   { label: 'Contact', href: '#contact' },
 ];
 
@@ -28,8 +29,8 @@ export function Nav() {
     }
 
     const observerOptions = {
-      threshold: 0.3,
-      rootMargin: '-100px 0px -66% 0px',
+      threshold: 0,
+      rootMargin: '-80px 0px -60% 0px',
     };
 
     const observerCallback = (entries: IntersectionObserverEntry[]) => {
@@ -54,7 +55,7 @@ export function Nav() {
   const isActive = (href: string) => {
     // If we're on a non-home page
     if (pathname !== '/') {
-      return pathname === href;
+      return (pathname === '/projects' && href === '#projects') || (pathname === '/blog' && href === '#writing');
     }
     // If we're on home page
     if (href.startsWith('#')) {

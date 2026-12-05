@@ -226,6 +226,8 @@ export const CONFIG = {
     {
       name: 'Regulon',
       tier: 'featured',
+      flow: ['Synthetic compliance data','PEFT fine-tune (4B Qwen3.5)','AWQ / GPTQ / bitsandbytes quantization','Serve on vLLM','LLM-judged held-out eval vs base'],
+      notes: ['Under 1,000 training examples','Win rate and accuracy drop reported'],
       description: 'Fine-tuned a 4B Qwen3.5 model on a synthetic compliance dataset (under 1,000 examples) with parameter-efficient methods, then optimized inference with AWQ, GPTQ and bitsandbytes quantization on vLLM.',
       result: 'Preferred over the base model in over 60% of LLM-judged held-out comparisons, with under 1 point accuracy drop.',
       evidence: 'Win rate from LLM-judged held-out comparisons against the base model. Accuracy drop measured after quantization.',
@@ -237,6 +239,8 @@ export const CONFIG = {
     {
       name: 'Research Pilot',
       tier: 'featured',
+      flow: ['Paper','10-stage LangGraph pipeline','Structured extraction','Summaries','Architecture diagrams','PyTorch code'],
+      notes: ['pgvector hybrid retrieval + reranking','Eval harness','Langfuse tracing','Solo build, deployed'],
       description: 'Built and deployed solo a 10-stage LangGraph copilot that turns papers into structured extractions, summaries, architecture diagrams and PyTorch code.',
       result: 'pgvector hybrid retrieval, reranking, an eval harness and Langfuse tracing.',
       evidence: 'Solo build. Pipeline, eval harness and tracing are in the repository.',
@@ -248,6 +252,8 @@ export const CONFIG = {
     {
       name: 'Qwen3.5 from Scratch',
       tier: 'featured',
+      flow: ['GQA, SwiGLU, RoPE, RMSNorm in PyTorch','Custom HuggingFace weight loading','Output comparison vs official Qwen3.5'],
+      notes: ['Core components written from scratch'],
       description: 'Implemented core Qwen3.5 components (GQA, SwiGLU, RoPE, RMSNorm) from scratch in PyTorch.',
       result: 'Outputs validated against the official Qwen3.5 implementation.',
       evidence: 'Output comparison against the official implementation.',
@@ -259,6 +265,8 @@ export const CONFIG = {
     {
       name: 'AQI Prediction',
       tier: 'featured',
+      flow: ['Dual-view inputs','Attention model (PyTorch)','AQI + 6 pollutant forecasts','FastAPI serving'],
+      notes: ['WandB sweeps, early stopping','Mixed precision, right-sized GPUs, spot instances on GCP'],
       description: 'Trained a dual-view attention model forecasting AQI and 6 pollutants, and cut GCP training cost with WandB sweeps, early stopping, mixed precision, right-sized GPUs and spot instances.',
       result: 'R-squared 0.93 on a held-out test set, with 35% lower GCP training cost.',
       evidence: 'R-squared on a held-out test set. Cost compared against the pre-optimization training runs.',
@@ -270,6 +278,8 @@ export const CONFIG = {
     {
       name: 'LipReader AI',
       tier: 'featured',
+      flow: ['Video frames','Lip-reading model (PyTorch, OpenCV)','Text output','TorchServe serving'],
+      notes: ['MLflow experiment tracking','Docker'],
       description: 'Built a lip-reading model served with TorchServe, with experiments tracked in MLflow.',
       result: '87% character accuracy on a held-out test set, with 25% faster inference than a FastAPI wrapper.',
       evidence: 'Character accuracy on a held-out test set. Latency compared against a FastAPI wrapper.',

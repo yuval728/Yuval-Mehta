@@ -106,7 +106,7 @@ export function Contact() {
                     role="radio"
                     aria-checked={intent === i}
                     onClick={() => setIntent(i)}
-                    className={`rounded-sm border px-3 py-1.5 font-sans text-sm transition-colors ${intent === i ? 'border-accent-blue bg-accent-blue text-white' : 'border-border text-text-muted hover:border-accent-blue'}`}
+                    className={`rounded-sm border px-3 py-1.5 font-sans text-sm transition-colors ${intent === i ? 'border-accent-blue bg-accent-blue text-[rgb(var(--color-on-accent))]' : 'border-border text-text-muted hover:border-accent-blue'}`}
                   >
                     {i}
                   </button>

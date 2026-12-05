@@ -1,7 +1,8 @@
 import Link from 'next/link';
 import { CONFIG } from '@/data/config';
+import { FlowDiagram } from '@/components/ui/FlowDiagram';
 
-type Proj = (typeof CONFIG.projects)[number] & { result?: string; evidence?: string };
+type Proj = (typeof CONFIG.projects)[number] & { result?: string; evidence?: string; flow?: string[]; notes?: string[] };
 
 function CaseFile({ p, i }: { p: Proj; i: number }) {
   return (
@@ -13,6 +14,7 @@ function CaseFile({ p, i }: { p: Proj; i: number }) {
         <h3 className="font-display text-3xl leading-tight sm:text-4xl">{p.name}</h3>
         <p className="mt-3 font-sans text-sm leading-relaxed text-text-muted">{p.description}</p>
         {p.result && <p className="mt-4 font-sans text-base font-medium leading-snug">{p.result}</p>}
+        {p.flow && <FlowDiagram steps={p.flow} notes={p.notes} />}
         {p.evidence && (
           <p className="mt-3 font-mono text-[11px] leading-snug text-text-muted">
             <span className="text-accent-blue">How measured</span> {p.evidence}

@@ -11,7 +11,7 @@ export function Skills() {
             <p className="font-mono text-xs uppercase tracking-widest text-text-muted md:col-span-3">{g.name}</p>
             <ul className="flex flex-wrap gap-1.5 md:col-span-9">
               {g.items.map((i) => (
-                <li key={i} className={`rounded-sm border px-2 py-0.5 font-mono text-[11px] ${g.color}`}>{i}</li>
+                <li key={i} className={`rounded-sm border px-2 py-0.5 font-mono text-[11px] border-border text-text-muted transition-colors hover:border-accent-blue hover:text-accent-blue`}>{i}</li>
               ))}
             </ul>
           </div>
